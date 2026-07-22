@@ -18,23 +18,15 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
-
 import androidx.compose.material3.*
-
 import androidx.compose.runtime.Composable
-
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.ui.res.painterResource
-
 import androidx.compose.ui.text.font.FontWeight
-
 import androidx.compose.ui.tooling.preview.Preview
-
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -77,11 +69,6 @@ private val DarkColors = darkColorScheme(
 
 )
 
-
-
-// ---------------- THEME ----------------
-
-
 @Composable
 fun ProfileTheme(
 
@@ -94,35 +81,21 @@ fun ProfileTheme(
 
 
     MaterialTheme(
-
         colorScheme =
             if (darkTheme)
                 DarkColors
             else
                 LightColors,
-
-
         typography = Typography(),
-
-
         shapes = Shapes(
-
             medium = RoundedCornerShape(16.dp)
 
         ),
-
-
         content = content
 
     )
 
 }
-
-
-
-// ---------------- PROFILE SCREEN ----------------
-
-
 @OptIn(ExperimentalMaterial3Api::class)
 
 @Composable
@@ -131,17 +104,9 @@ fun ProfileScreen() {
 
     Scaffold(
 
-
-        // REGION A
-
         topBar = {
-
-
             TopAppBar(
-
                 title = {
-
-
                     Text(
 
                         "My Profile",
@@ -158,8 +123,6 @@ fun ProfileScreen() {
 
 
                 navigationIcon = {
-
-
                     IconButton(
                         onClick = {}
                     ) {
@@ -168,7 +131,6 @@ fun ProfileScreen() {
                         Icon(
 
                             Icons.Default.Menu,
-
                             contentDescription = null
 
                         )
@@ -189,7 +151,6 @@ fun ProfileScreen() {
                         Icon(
 
                             Icons.Default.MoreVert,
-
                             contentDescription = null
 
                         )
@@ -210,11 +171,6 @@ fun ProfileScreen() {
             )
 
         },
-
-
-
-        // REGION G
-
         floatingActionButton = {
 
 
@@ -226,9 +182,7 @@ fun ProfileScreen() {
 
 
                 Icon(
-
                     Icons.Default.Add,
-
                     contentDescription = null
 
                 )
@@ -243,32 +197,17 @@ fun ProfileScreen() {
 
     { padding ->
 
-
-
         Column(
-
-
             modifier = Modifier
-
                 .padding(padding)
-
                 .fillMaxSize()
-
                 .padding(20.dp),
-
 
             horizontalAlignment =
                 Alignment.CenterHorizontally
 
 
         ) {
-
-
-
-            // REGION B
-            // Profile picture + badge
-
-
             Box(
 
                 modifier =
@@ -293,15 +232,10 @@ fun ProfileScreen() {
                         Modifier
 
                             .size(80.dp)
-
                             .clip(CircleShape)
-
                             .border(
-
                                 2.dp,
-
                                 MaterialTheme.colorScheme.primary,
-
                                 CircleShape
 
                             )
@@ -323,19 +257,9 @@ fun ProfileScreen() {
 
             }
 
-
-
-
             Spacer(
                 Modifier.height(16.dp)
             )
-
-
-
-
-            // REGION C
-
-
             Text(
 
                 "Argie Segovia",
@@ -354,27 +278,13 @@ fun ProfileScreen() {
                 style =
                     MaterialTheme.typography.bodyMedium,
 
-
                 color =
                     MaterialTheme.colorScheme.onSurfaceVariant
 
             )
-
-
-
-
-
             Spacer(
                 Modifier.height(20.dp)
             )
-
-
-
-
-
-            // REGION D
-
-
             Row(
 
 
@@ -404,11 +314,6 @@ fun ProfileScreen() {
                     Text("Message")
 
                 }
-
-
-
-
-
                 OutlinedButton(
 
                     modifier =
@@ -418,30 +323,14 @@ fun ProfileScreen() {
                     onClick = {}
 
                 ) {
-
-
                     Text("Follow")
 
                 }
 
-
             }
-
-
-
-
-
             Spacer(
                 Modifier.height(20.dp)
             )
-
-
-
-
-
-
-            // REGION E
-
 
             Card(
 
@@ -453,13 +342,10 @@ fun ProfileScreen() {
 
 
                 Row(
-
-
                     modifier =
                         Modifier
 
                             .fillMaxWidth()
-
                             .padding(16.dp),
 
 
@@ -492,23 +378,9 @@ fun ProfileScreen() {
                 }
 
             }
-
-
-
-
-
             Spacer(
                 Modifier.height(20.dp)
             )
-
-
-
-
-
-
-            // REGION F
-
-
             Card(
 
                 modifier =
@@ -519,7 +391,6 @@ fun ProfileScreen() {
 
 
                 Column(
-
                     modifier =
                         Modifier.padding(16.dp)
 
@@ -528,25 +399,16 @@ fun ProfileScreen() {
 
 
                     InfoRow(
-
                         Icons.Default.Email,
-
                         "argie@compute.org"
 
                     )
-
-
-
                     Spacer(
                         Modifier.height(12.dp)
                     )
 
-
-
                     InfoRow(
-
                         Icons.Default.LocationOn,
-
                         "Philippines"
 
                     )
@@ -563,20 +425,11 @@ fun ProfileScreen() {
     }
 
 }
-
-
-
-
-
-// ---------------- SMALL COMPONENTS ----------------
-
-
 @Composable
 
 fun StatItem(
 
     number: String,
-
     label: String
 
 ) {
@@ -591,19 +444,13 @@ fun StatItem(
 
 
         Text(
-
             number,
-
             style =
                 MaterialTheme.typography.titleLarge
 
         )
-
-
         Text(
-
             label,
-
             color =
                 MaterialTheme.colorScheme.onSurfaceVariant
 
@@ -613,65 +460,35 @@ fun StatItem(
     }
 
 }
-
-
-
-
-
 @Composable
 
 fun InfoRow(
 
     icon:
     androidx.compose.ui.graphics.vector.ImageVector,
-
     text: String
 
 ) {
-
-
     Row(
-
         verticalAlignment =
             Alignment.CenterVertically
 
     ) {
-
-
-
         Icon(
-
             icon,
-
             contentDescription = null
 
         )
-
-
-
         Spacer(
-
             Modifier.width(8.dp)
 
         )
-
-
-
         Text(text)
 
 
     }
 
 }
-
-
-
-
-
-// ---------------- PREVIEW ----------------
-
-
-
 @Preview(
     showBackground = true
 )
@@ -682,22 +499,14 @@ fun LightPreview() {
 
 
     ProfileTheme {
-
-
         ProfileScreen()
 
     }
 
 }
-
-
-
-
-
 @Preview(
 
     showBackground = true,
-
     uiMode =
         Configuration.UI_MODE_NIGHT_YES
 
@@ -706,15 +515,11 @@ fun LightPreview() {
 @Composable
 
 fun DarkPreview() {
-
-
     ProfileTheme(
 
         darkTheme = true
 
     ) {
-
-
         ProfileScreen()
 
     }
