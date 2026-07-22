@@ -400,7 +400,7 @@ fun ProfileScreen() {
 
                     InfoRow(
                         Icons.Default.Email,
-                        "argie@compute.org"
+                        "ada@compute.org"
 
                     )
                     Spacer(
@@ -409,7 +409,7 @@ fun ProfileScreen() {
 
                     InfoRow(
                         Icons.Default.LocationOn,
-                        "Philippines"
+                        "London, United Kingdom"
 
                     )
 
