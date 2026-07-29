@@ -1,379 +1,282 @@
-package com.example.businesscard
+package com.example.myapplication
 
 import android.os.Bundle
-
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.myapplication.R
-
-
+import com.example.myapplication.ui.theme.ProfileCardLabTheme
 
 class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
-                BusinessCard()
-
+            ProfileCardLabTheme {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    ProfileScreen()
+                }
             }
         }
     }
 }
 
-
-
 @Composable
-fun BusinessCard() {
-
-
-    val visible = remember {
-        mutableStateOf(false)
-
-    }
-
-
-    LaunchedEffect(Unit) {
-        visible.value = true
-
-    }
-
-
-
+fun ProfileScreen() {
     Box(
-
         modifier = Modifier
             .fillMaxSize()
-            .background(
-
-                Brush.linearGradient(
-
-                    colors = listOf(
-
-                        Color(0xFF090B1A),
-                        Color(0xFF16213E),
-                        Color(0xFF533483)
-
-                    )
-
-                )
-
-            ),
-
-        contentAlignment = Alignment.Center
-
+            .verticalScroll(rememberScrollState())
     ) {
-
-
-
-
+        // Creative Header: Multi-stop Gradient
         Box(
-
             modifier = Modifier
-                .size(260.dp)
-                .offset(
-                    x = (-120).dp,
-                    y = (-250).dp
-                )
-                .clip(CircleShape)
+                .fillMaxWidth()
+                .height(280.dp)
                 .background(
-                    Color(0x445C6BC0)
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFD4AF37),
+                            Color(0xFFF4E2A1),
+                            Color.White
+                        )
+                    )
                 )
-
         )
 
-
-        Box(
-
+        Column(
             modifier = Modifier
-                .size(200.dp)
-                .offset(
-                    x = 130.dp,
-                    y = 250.dp
-                )
-                .clip(CircleShape)
-                .background(
-                    Color(0x445E35B1)
-                )
-
-        )
-
-
-
-        AnimatedVisibility(
-
-            visible = visible.value,
-            enter = fadeIn() + slideInVertically(
-                initialOffsetY = {300}
-
-            )
-
+                .fillMaxSize()
+                .padding(top = 160.dp, bottom = 40.dp)
+                .padding(horizontal = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
-
-
-            Card(
-
+            // Task 2: Circular avatar with Shadow and Thick Border
+            Surface(
                 modifier = Modifier
-                    .padding(22.dp)
-
-                    .fillMaxWidth(),
-
-
-                shape = RoundedCornerShape(35.dp),
-
-
-                colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF11131C)
-
-                ),
-
-
-                elevation = CardDefaults.cardElevation(
-
-                    20.dp
-
-                )
-
+                    .size(160.dp)
+                    .clip(CircleShape)
+                    .border(6.dp, MaterialTheme.colorScheme.surface, CircleShape),
+                shadowElevation = 16.dp,
+                shape = CircleShape
             ) {
-
-
-
-                Column(
-
+                Box(
                     modifier = Modifier
-                        .padding(35.dp),
-
-                    horizontalAlignment = Alignment.CenterHorizontally
-
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center
                 ) {
-
-
-
+                    // Creative Choice: Showing the photo with initials as a fallback or background
                     Image(
-
-                        painter = painterResource(
-                            id = R.drawable.profile_photo
-
-                        ),
-
-                        contentDescription = "Profile",
-
+                        painter = painterResource(id = R.drawable.segovia_photo),
+                        contentDescription = "Profile Picture",
                         modifier = Modifier
-
-                            .size(155.dp)
-                            .clip(CircleShape)
-                            .border(
-
-                                5.dp,
-                                Color(0xFFECEFF1),
-                                CircleShape
-
-                            )
-
+                            .fillMaxSize()
+                            .padding(4.dp)
+                            .clip(CircleShape),
+                        contentScale = ContentScale.Crop
                     )
-
-
-
-                    Spacer(
-
-                        modifier = Modifier.height(20.dp)
-                    )
-
-
-
-                    Text(
-
-                        text = "Argie Segovia",
-                        fontSize = 30.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-
-                    )
-
-
-
-                    Spacer(
-
-                        modifier = Modifier.height(8.dp)
-
-                    )
-
-
-
-                    Text(
-
-                        text = "Information Technology Student",
-                        fontSize = 17.sp,
-                        color = Color(0xFFB0BEC5)
-
-                    )
-
-
-
-                    Spacer(
-
-                        modifier = Modifier.height(25.dp)
-
-                    )
-
-
-
-                    Text(
-
-                        text = "ANDROID DEVELOPER",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFF90CAF9)
-
-                    )
-
-
-
-                    Spacer(
-
-                        modifier = Modifier.height(30.dp)
-
-                    )
-
-
-
-
-                    ContactRow(
-
-                        icon = "☎",
-                        text = "+63 912 345 6789"
-
-                    )
-
-
-
-                    Spacer(
-
-                        modifier = Modifier.height(15.dp)
-
-                    )
-
-
-
-                    ContactRow(
-
-                        icon = "✉",
-                        text = "segoviaargie31@gmail.com"
-
-                    )
-
                 }
-
             }
 
-        }
+            Spacer(modifier = Modifier.height(20.dp))
 
-    }
-
-}
-
-
-
-
-
-@Composable
-fun ContactRow(
-
-    icon: String,
-    text: String
-
-) {
-
-
-    Row(
-
-        modifier = Modifier
-
-            .fillMaxWidth()
-
-            .background(
-
-                Color(0xFF20263A),
-
-                RoundedCornerShape(20.dp)
-
+            // Task 3: Full Name & Subtitle
+            Text(
+                text = "Argie A. Segovia",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
             )
 
-            .padding(16.dp),
+            Text(
+                text = "BSIT 3-2 Student",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 1.2.sp,
+                modifier = Modifier.padding(top = 4.dp)
+            )
 
+            // Bio / Tagline
+            Text(
+                text = "We love Sir Razo, because Sir Razo loves us.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .padding(vertical = 16.dp, horizontal = 12.dp)
+            )
 
-        verticalAlignment = Alignment.CenterVertically
+            // Task 4: The Info Card
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                        shape = RoundedCornerShape(28.dp)
+                    ),
+                shape = RoundedCornerShape(28.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                ),
+                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+            ) {
+                Column(
+                    modifier = Modifier.padding(24.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "CONTACT INFO",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            letterSpacing = 1.sp
+                        )
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
 
-    ) {
+                    Spacer(modifier = Modifier.height(16.dp))
 
-
-        Text(
-
-            text = icon,
-            fontSize = 30.sp,
-            color = Color(0xFF90CAF9)
-
-        )
-
-
-        Spacer(
-
-            modifier = Modifier.width(15.dp)
-
-        )
-
-
-        Text(
-
-            text = text,
-            fontSize = 17.sp,
-            color = Color.White
-
-        )
-
+                    // Task 5: Reusable InfoRow
+                    InfoRow(
+                        icon = Icons.Default.Person,
+                        label = "Full Name",
+                        value = "Argie A. Segovia"
+                    )
+                    InfoRow(
+                        icon = Icons.Default.Class,
+                        label = "Section",
+                        value = "BSIT 3-2"
+                    )
+                    InfoRow(
+                        icon = Icons.Default.School,
+                        label = "Course",
+                        value = "Bachelor of Science in Information Technology"
+                    )
+                    InfoRow(
+                        icon = Icons.Default.Phone,
+                        label = "Mobile Number",
+                        value = "09104378548"
+                    )
+                    InfoRow(
+                        icon = Icons.Default.Email,
+                        label = "Email Address",
+                        value = "segoviaa13872@liceo.edu.ph"
+                    )
+                }
+            }
+        }
     }
-
 }
 
+// Task 5: Reusable InfoRow composable
+@Composable
+fun InfoRow(
+    icon: ImageVector,
+    label: String,
+    value: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Surface(
+            modifier = Modifier.size(44.dp),
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+        }
 
+        Spacer(modifier = Modifier.width(16.dp))
 
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                text = label.uppercase(),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.5.sp
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Medium
+            )
+        }
+    }
+}
 
+// Task 6: Previews
+@Preview(showBackground = true, name = "Profile - Light")
+@Composable
+fun ProfileLightPreview() {
+    ProfileCardLabTheme {
+        Surface {
+            ProfileScreen()
+        }
+    }
+}
 
 @Preview(
     showBackground = true,
-    showSystemUi = true
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES,
+    name = "Profile - Dark"
 )
 @Composable
-fun BusinessCardPreview() {
-
-    BusinessCard()
-
+fun ProfileDarkPreview() {
+    ProfileCardLabTheme {
+        Surface {
+            ProfileScreen()
+        }
+    }
 }
