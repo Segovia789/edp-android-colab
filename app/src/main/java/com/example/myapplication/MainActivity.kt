@@ -34,10 +34,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ReactiveScreen() {
 
-    // State for counter
     var count by remember { mutableStateOf(0) }
 
-    // State for name that survives rotation
     var name by rememberSaveable { mutableStateOf("") }
 
 
