@@ -4,120 +4,151 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
             MaterialTheme {
-                GroceryListApp()
+                Surface(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    ReactiveScreen()
+                }
             }
         }
     }
 }
 
-@Composable
-fun GroceryListApp() {
 
-// State
-    var newItem by remember { mutableStateOf("") }
-    val groceries = remember { mutableStateListOf<String>() }
+@Composable
+fun ReactiveScreen() {
+
+    // State for counter
+    var count by remember { mutableStateOf(0) }
+
+    // State for name that survives rotation
+    var name by rememberSaveable { mutableStateOf("") }
+
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(24.dp),
+
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
     ) {
 
+
         Text(
-            text = "My Grocery List",
+            text = if (name.isBlank())
+                "Hello, stranger!"
+            else
+                "Hello, $name!",
+
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+
+        Spacer(
+            modifier = Modifier.height(16.dp)
+        )
+
+
+        OutlinedTextField(
+            value = name,
+            onValueChange = {
+                name = it
+            },
+            label = {
+                Text("Enter your name")
+            }
+        )
+
+
+        Spacer(
+            modifier = Modifier.height(32.dp)
+        )
+
+
+        CounterControls(
+            count = count,
+
+            onIncrement = {
+                count++
+            },
+
+            onDecrement = {
+                count--
+            },
+
+            onReset = {
+                count = 0
+            }
+        )
+    }
+}
+
+
+
+@Composable
+fun CounterControls(
+    count: Int,
+    onIncrement: () -> Unit,
+    onDecrement: () -> Unit,
+    onReset: () -> Unit
+) {
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+
+        Text(
+            text = "Count: $count",
             fontSize = 24.sp
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            OutlinedTextField(
-                value = newItem,
-                onValueChange = { newItem = it },
-                label = { Text("Enter an item") },
-                modifier = Modifier.weight(1f)
-            )
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Button(
-                onClick = {
-// Challenge 1: Ignore empty items
-                    if (newItem.isNotBlank()) {
-                        groceries.add(newItem.trim())
-                        newItem = ""
-                    }
-                }
-            ) {
-                Text("Add")
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-// Challenge 2: Live item count
-        Text(
-            text = "Total items: ${groceries.size}",
-            fontSize = 16.sp
+        Spacer(
+            modifier = Modifier.height(16.dp)
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
 
-// Optional Bonus
-        Button(
-            onClick = { groceries.clear() }
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Clear All")
-        }
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = onDecrement
+            ) {
+                Text("–")
+            }
 
-// Grocery List
-        LazyColumn {
-            items(groceries) { item ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
 
-                    Text(
-                        text = item,
-                        fontSize = 18.sp
-                    )
+            Button(
+                onClick = onReset
+            ) {
+                Text("Reset")
+            }
 
-                    IconButton(
-                        onClick = {
-                            groceries.remove(item)
-                        }
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Delete,
-                            contentDescription = "Delete"
-                        )
-                    }
-                }
+
+            Button(
+                onClick = onIncrement
+            ) {
+                Text("+")
             }
         }
     }
