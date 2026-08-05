@@ -29,7 +29,6 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun GroceryListApp() {
 
-// State
     var newItem by remember { mutableStateOf("") }
     val groceries = remember { mutableStateListOf<String>() }
 
@@ -61,7 +60,6 @@ fun GroceryListApp() {
 
             Button(
                 onClick = {
-// Challenge 1: Ignore empty items
                     if (newItem.isNotBlank()) {
                         groceries.add(newItem.trim())
                         newItem = ""
@@ -74,7 +72,6 @@ fun GroceryListApp() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-// Challenge 2: Live item count
         Text(
             text = "Total items: ${groceries.size}",
             fontSize = 16.sp
@@ -82,7 +79,6 @@ fun GroceryListApp() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-// Optional Bonus
         Button(
             onClick = { groceries.clear() }
         ) {
@@ -91,7 +87,6 @@ fun GroceryListApp() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-// Grocery List
         LazyColumn {
             items(groceries) { item ->
                 Row(
